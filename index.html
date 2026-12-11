@@ -1,0 +1,165 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1ed">
+  <title>Study ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <div class="header-title">
+        <div>
+          <p class="header-subtitle">STUDY PLANNER</p>
+          <h1>My ToDo</h1>
+        </div>
+      </div>
+
+      <div class="clock-area">
+        <p class="clock-label">CURRENT TIME</p>
+        <p id="current-time" class="current-time">00:00:00</p>
+        <p id="current-date" class="current-date"></p>
+      </div>
+    </header>
+
+    <div class="main-layout">
+
+      <section class="todo-panel">
+
+        <form id="todo-form" class="todo-form">
+
+          <div class="form-heading">
+            <span class="heading-dot"></span>
+            <h2>新しいToDoを追加</h2>
+          </div>
+
+          <label for="todo-input">やること</label>
+
+          <input
+            id="todo-input"
+            type="text"
+            maxlength="100"
+            placeholder="例：数学の問題集を進める"
+            required
+          >
+
+          <div class="date-input-area">
+            <label for="todo-subject">教科</label>
+
+            <select id="todo-subject" required>
+              <option value="国語">国語</option>
+              <option value="数学">数学</option>
+              <option value="英語">英語</option>
+              <option value="理科">理科</option>
+              <option value="社会">社会</option>
+              <option value="情報">情報</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+
+          <div class="date-input-area">
+            <label for="todo-date">
+              終了期限
+              <span class="optional-label">任意</span>
+            </label>
+
+            <input id="todo-date" type="date">
+          </div>
+
+          <button class="add-button" type="submit">
+            <span>＋</span> ToDoを追加
+          </button>
+
+        </form>
+
+        <section class="todo-section" aria-labelledby="todo-heading">
+
+          <div class="section-heading">
+            <div>
+              <p class="section-subtitle">YOUR TASKS</p>
+              <h2 id="todo-heading">ToDo一覧</h2>
+            </div>
+
+            <span id="todo-count" class="todo-count">0件</span>
+          </div>
+
+          <div id="todo-list" class="todo-list"></div>
+
+          <p id="empty-message" class="empty-message">
+            まだToDoはありません。<br>
+            新しい予定を追加してみましょう。
+          </p>
+
+        </section>
+
+        <footer>
+          <p>YOUR STUDY LIFE, YOUR PACE.</p>
+          <span>データはこのブラウザに保存されます。</span>
+        </footer>
+
+      </section>
+
+      <aside class="calendar-panel">
+
+        <div class="calendar-header">
+          <div>
+            <p class="section-subtitle">SCHEDULE</p>
+            <h2>Calendar</h2>
+          </div>
+
+          <div class="calendar-controls">
+            <button
+              id="prev-month"
+              class="month-button"
+              type="button"
+              aria-label="前の月"
+            >‹</button>
+
+            <button
+              id="next-month"
+              class="month-button"
+              type="button"
+              aria-label="次の月"
+            >›</button>
+          </div>
+        </div>
+
+        <div class="calendar-month">
+          <span id="calendar-year"></span>
+          <span id="calendar-month"></span>
+        </div>
+
+        <div class="calendar-weekdays">
+          <span class="sunday">日</span>
+          <span>月</span>
+          <span>火</span>
+          <span>水</span>
+          <span>木</span>
+          <span>金</span>
+          <span class="saturday">土</span>
+        </div>
+
+        <div
+          id="calendar-days"
+          class="calendar-days"
+          aria-label="月間カレンダー"
+        ></div>
+
+        <div class="calendar-legend">
+          <span class="legend-today"></span>
+          <span>今日</span>
+
+          <span class="legend-deadline"></span>
+          <span>ToDoの期限</span>
+      </aside>
+
+    </div>
+
+  </main>
+</body>
+</html>
